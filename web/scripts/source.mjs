@@ -24,7 +24,9 @@ const generated = new Set([
   'web/AGENTS.md',
 ])
 const fixed = new Set([
+  'PRODUCT.md',
   'README.md',
+  'ROADMAP.md',
   'LICENSE',
   'NOTICE',
   'CONTRIBUTING.md',
