@@ -12,6 +12,8 @@ You can try the fictional family and farewell on your own computer. No cloud acc
 
 [Download the latest release](https://github.com/digital-rain-tech/lifestory/releases/latest) · [Browse the source](https://github.com/digital-rain-tech/lifestory) · [Report a problem](https://github.com/digital-rain-tech/lifestory/issues) · [Contribute](CONTRIBUTING.md)
 
+See the [product spec](PRODUCT.md) for the family and farewell journeys, and the [roadmap](ROADMAP.md) for open work and ways to help.
+
 **Using Ubuntu over SSH?** Follow the [private VPS trial](UBUNTU.md) to run the same app without opening a public port.
 
 ## Start on your computer

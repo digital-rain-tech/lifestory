@@ -1,5 +1,7 @@
 # Working on LifeStory
 
+Start with the [product spec](PRODUCT.md) and [roadmap](ROADMAP.md). Link the issue in your pull request and include evidence for its acceptance criteria. If behavior or scope changes, update both the relevant example and its roadmap entry. Use fictional fixtures for public tests and reports.
+
 Use a clean checkout and the fictional examples. Keep personal media, environment files, access links, exports, logs and database files outside the source directory. See [the setup guide](README.md) for prerequisites.
 
 Report problems in [Issues](https://github.com/digital-rain-tech/lifestory/issues) with your LifeStory version, operating system, browser and steps to reproduce with fictional data. Keep private details out of public posts. To suggest a change, fork [LifeStory](https://github.com/digital-rain-tech/lifestory), make a branch and open a pull request against `main`. Describe what you changed and which checks you ran.

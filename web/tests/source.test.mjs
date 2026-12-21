@@ -58,6 +58,8 @@ test('the download has the complete reviewed file set and exact bytes', () => {
   }
   for (const name of [
     '.gitattributes',
+    'PRODUCT.md',
+    'ROADMAP.md',
     'LICENSE',
     'NOTICE',
     'manage.mjs',
