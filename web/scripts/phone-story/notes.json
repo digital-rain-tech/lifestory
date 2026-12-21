@@ -1,0 +1,45 @@
+{
+  "people": [
+    {
+      "ref": "A",
+      "name": "Yan",
+      "quote": "I recorded my uncle telling this story.",
+      "setting": "Recording"
+    },
+    {
+      "ref": "B",
+      "name": "Wai",
+      "quote": "I worked nights at the bakery in New York. I always called home after work.",
+      "setting": "New York bakery night shift"
+    },
+    {
+      "ref": "C",
+      "name": "Ah Ling",
+      "quote": "I lived with Mum in Toronto in those years. Our phone was by the kitchen table.",
+      "setting": "Toronto household during the calls"
+    }
+  ],
+  "questions": [
+    {
+      "id": "home",
+      "gap": "What happened in Toronto on ordinary nights after Wai hung up?",
+      "setting": "Toronto household during the calls"
+    },
+    {
+      "id": "shift",
+      "gap": "Who else worked the night shift at the bakery in New York?",
+      "setting": "New York bakery night shift"
+    },
+    {
+      "id": "saved",
+      "gap": "Who made this recording?",
+      "recordedAnswer": "Yan recorded the visit.",
+      "setting": "Recording"
+    },
+    {
+      "id": "unknown",
+      "gap": "Which company manufactured the telephone at the bakery?",
+      "setting": "Manufacturer"
+    }
+  ]
+}

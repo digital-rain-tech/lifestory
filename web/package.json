@@ -1,0 +1,61 @@
+{
+  "name": "lifestory-web",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node ../manage.mjs dev",
+    "build": "node scripts/notices.mjs --check && node scripts/source.mjs && node build-demo.mjs && next build --webpack && node scripts/source.mjs --stamp",
+    "start": "node ../manage.mjs start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts tests/*.test.mjs",
+    "test:isolated": "node scripts/check-local.mjs",
+    "test:e2e": "playwright test",
+    "demo:offline": "node scripts/source.mjs && node build-demo.mjs --offline",
+    "mcp:tree": "node --import tsx scripts/tree-mcp.ts",
+    "lint": "eslint .",
+    "access": "node ../manage.mjs code",
+    "import:photo": "node --import tsx scripts/import-photo.ts",
+    "examples": "node --import tsx scripts/example-media.ts",
+    "notices": "node scripts/notices.mjs",
+    "source": "node scripts/source.mjs",
+    "guide": "node scripts/guide.mjs",
+    "test:host": "node scripts/test-host.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "@fontsource/caveat": "5.3.1",
+    "aws4fetch": "1.0.20",
+    "fflate": "0.8.4",
+    "lifestory-album": "file:vendor/lifestory-album",
+    "lucide-react": "1.93.0",
+    "mediabunny": "1.66.8",
+    "music-metadata": "13.6.1",
+    "next": "16.5.2",
+    "postgres": "4.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "0.0.1",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/server": "2.5.0",
+    "@playwright/test": "1.66.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.2",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "license": "AGPL-3.0-only"
+}

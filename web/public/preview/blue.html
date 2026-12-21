@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/icon.svg" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      property="og:image"
+      content="/ah-ling/shop.webp"
+    />
+    <meta property="og:title" content="Ah Ling’s family · LifeStory" />
+    <meta
+      property="og:description"
+      content="Hear the memories behind Ah Ling’s photos. A fictional family album with illustrations and synthetic Cantonese voice notes."
+    />
+    <title>Ah Ling’s family · LifeStory</title>
+    <link rel="stylesheet" href="/preview/palette.css" />
+    <link rel="stylesheet" href="/preview/blue.css" />
+    <script type="module" src="/preview/blue.js"></script>
+  </head>
+  <body>
+    <main id="reader">
+      <header>
+        <h1 tabindex="-1">Ah Ling’s family</h1>
+        <button id="all" data-en="All photos" data-zh="全部相片" hidden>
+          All photos
+        </button>
+        <button id="lang" lang="zh-Hant">繁體中文</button>
+      </header>
+      <p
+        class="sample-credit"
+        data-en="A fictional family · illustrations and synthetic voices"
+        data-zh="虛構家庭 · 插畫及合成聲音"
+      >
+        A fictional family · illustrations and synthetic voices
+      </p>
+      <article>
+        <button id="picture" aria-label="Play" aria-describedby="memory print">
+          <img
+            id="print"
+            width="1232"
+            height="928"
+            fetchpriority="high"
+            src="/ah-ling/shop.webp"
+            alt="Ah Ling in a red blouse laughing with her father at the watch shop."
+          />
+        </button>
+        <div class="caption" aria-live="polite" aria-atomic="true">
+          <h2 id="memory">Dad and me at his shop</h2>
+          <div class="details">
+            <span id="where">Yau Ma Tei, Hong Kong · 1984</span
+            ><span id="count">7 of 15</span>
+          </div>
+        </div>
+        <nav aria-label="Playback">
+          <button id="previous">
+            <span aria-hidden="true">‹</span>
+            <span data-en="Previous" data-zh="上一張">Previous</span>
+          </button>
+          <button id="play" class="primary">
+            <span class="symbol" aria-hidden="true"></span
+            ><span id="play-label">Play</span>
+          </button>
+          <button id="forward">
+            <span data-en="Next" data-zh="下一張">Next</span>
+            <span aria-hidden="true">›</span>
+          </button>
+        </nav>
+        <audio preload="none"></audio>
+        <p id="problem" role="status"></p>
+        <p id="note"></p>
+        <p class="tour-signup" hidden>
+          <span
+            data-en="Want to make your own album?"
+            data-zh="想整本自己嘅相簿？"
+            >Want to make your own album?</span
+          >
+          <a href="/#join" data-en="Start your own album" data-zh="建立自己的相簿"
+            >Start your own album</a
+          >
+        </p>
+      </article>
+      <aside>
+        <div class="people-line">
+          <h2 data-en="In this photo" data-zh="相中嘅人">In this photo</h2>
+        </div>
+        <div id="people"></div>
+        <div class="explore">
+          <button
+            id="start"
+            data-en="Play from the beginning"
+            data-zh="由頭播放"
+          >
+            Play from the beginning
+          </button>
+          <button id="share" data-en="Share this photo" data-zh="分享呢張相">
+            Share this photo
+          </button>
+          <a
+            id="more"
+            href="/demo"
+            data-en="Try the full demo"
+            data-zh="試用完整示範"
+            >Try the full demo</a
+          >
+          <small id="local-only" hidden></small>
+          <span id="share-status" role="status"></span>
+          <input
+            id="copy-link"
+            hidden
+            readonly
+            aria-label="Public story link"
+          />
+        </div>
+      </aside>
+      <footer>
+        <a href="/" aria-label="LifeStory">LifeStory</a>
+        <p
+          data-en="In your private album, you can keep family photos with recordings of your family’s own voices."
+          data-zh="喺私人相簿入面，你可以將屋企人親口講嘅故事錄低，同相片放埋一齊。"
+        >
+          In your private album, you can keep family photos with recordings of
+          your family’s own voices.
+        </p>
+      </footer>
+    </main>
+  <div aria-label="Software" role="navigation" style="padding:12px;text-align:center;font:14px/44px system-ui,sans-serif"><a href="/lifestory-source.zip" download>Source code (AGPLv3)</a> · <a href="/notices.txt">Licenses</a></div>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+<template id="organizer">
+  <main id="keeper">
+    <header>
+      <h1 tabindex="-1">Record keeper</h1>
+      <button class="primary" id="preview">Family view</button>
+    </header>
+    <p class="disclaimer">Sample album · Reload to undo all edits.</p>
+    <div class="desk">
+      <section class="collection" aria-label="Photo library">
+        <div class="find">
+          <input
+            type="search"
+            id="find"
+            aria-label="Find photos by person, place or year"
+            placeholder="Name, place or year"
+            autocomplete="off"
+          />
+          <select id="sort" aria-label="Sort photos">
+            <option value="year">Taken</option>
+            <option value="copyYear">Added</option>
+          </select>
+        </div>
+        <p id="results" role="status"></p>
+        <div id="shelf" aria-label="Choose a photo"></div>
+      </section>
+      <form id="record" autocomplete="off">
+        <div class="current">
+          <button
+            type="button"
+            id="show-photo"
+            aria-label="See this photo in family view"
+          >
+            <img alt="" width="1232" height="928" />
+          </button>
+          <div>
+            <label
+              >Title<textarea
+                id="headline"
+                maxlength="90"
+                required
+                rows="2"
+              ></textarea>
+            </label>
+            <label
+              >Place<textarea
+                id="location"
+                maxlength="90"
+                required
+                rows="2"
+              ></textarea>
+            </label>
+          </div>
+        </div>
+        <div class="dates">
+          <label
+            >Year taken<input
+              id="year"
+              inputmode="numeric"
+              required
+              pattern="[12][0-9]{3}"
+              maxlength="4"
+          /></label>
+          <label
+            ><span id="source"></span
+            ><input
+              id="added"
+              inputmode="numeric"
+              required
+              pattern="[12][0-9]{3}"
+              maxlength="4"
+          /></label>
+        </div>
+        <details id="suggestions" hidden>
+          <summary>Where the dates came from</summary>
+          <p>
+            These are the original clues. You can correct either year above.
+          </p>
+          <div id="proposals"></div>
+        </details>
+        <fieldset>
+          <legend>People in the photo</legend>
+          <div id="tags"></div>
+          <select id="add" aria-label="Add a person"></select>
+        </fieldset>
+        <div class="recording">
+          <strong>Ah Ling’s voice note</strong>
+          <audio preload="metadata" controls></audio>
+          <details>
+            <summary>Read the note</summary>
+            <p id="transcript"></p>
+            <button id="note-title" type="button" hidden>
+              Use Seven minutes fast
+            </button>
+          </details>
+        </div>
+        <div class="edit-actions">
+          <button type="button" id="reset">Reset this photo</button>
+          <button type="submit" class="primary">View as family</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</template>

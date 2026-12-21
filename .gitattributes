@@ -1,0 +1,9 @@
+# Keep source downloads reproducible across Git line-ending settings.
+* text=auto eol=lf
+*.pdf binary
+*.mp3 binary
+*.mp4 binary
+*.webp binary
+*.woff2 binary
+# Preserve verbatim upstream notices, including their original line endings.
+web/public/notices.txt -text whitespace=-blank-at-eol linguist-generated=true

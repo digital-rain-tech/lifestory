@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      property="og:image"
+      content="/ah-ling/shop.webp"
+    />
+    <title>Check faces · LifeStory</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/preview/palette.css" />
+    <link rel="stylesheet" href="/preview/blue.css" />
+    <link rel="stylesheet" href="/preview/faces.css" />
+    <script type="module" src="/preview/faces.js"></script>
+  </head>
+  <body>
+    <main id="check">
+      <header>
+        <h1 id="heading">Check faces</h1>
+        <button id="language" lang="zh-Hant">繁體中文</button>
+      </header>
+      <nav id="modes" aria-label="View"></nav>
+      <div id="profiles"></div>
+      <div id="message" role="status"></div>
+      <section id="work" tabindex="-1"></section>
+      <div id="actions" hidden></div>
+      <footer>
+        <p id="about"></p>
+        <div id="utility">
+          <button id="clue"></button>
+          <button id="reset"></button>
+        </div>
+        <p id="hint" hidden></p>
+      </footer>
+    </main>
+    <dialog id="options" aria-labelledby="option-title">
+      <div id="panel"></div>
+    </dialog>
+    <dialog id="original" aria-labelledby="context-title">
+      <h2 id="context-title"></h2>
+      <div id="context"></div>
+      <form method="dialog">
+        <button id="close" class="primary">Close</button>
+      </form>
+    </dialog>
+  </body>
+</html>

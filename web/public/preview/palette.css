@@ -1,0 +1,48 @@
+/* Shared by Next, the standalone story, the demo tools and the offline tour. */
+:root {
+  color-scheme: light;
+  --blue: #1553ad;
+  --blue-hover: #0c418a;
+  --ink: #182237;
+  --quiet: #485974;
+  --rule: #d7e1ee;
+  --field: #7889a1;
+  --subtle: #f5f8fc;
+  --tint: #eef5ff;
+  --selected: #daeaff;
+  --media: #0c2036;
+  --danger: #ad2435;
+  --danger-hover: #871529;
+  --warning: #fff0f2;
+  accent-color: var(--blue);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+button.primary:disabled {
+  background: var(--subtle);
+  border-color: var(--rule);
+  color: var(--quiet);
+  opacity: 1;
+}
+::selection {
+  background: var(--selected);
+  color: var(--ink);
+}
+.tour-signup:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 5px;
+  color: var(--quiet);
+  font-size: 14px;
+  text-align: center;
+}
+.tour-signup a {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

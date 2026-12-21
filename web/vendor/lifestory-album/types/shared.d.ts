@@ -1,0 +1,16 @@
+/** @param {string} text */
+export function escape(text: string): string;
+/** @param {string} value */
+export function date(value: string): string;
+/** @param {Item} m */
+export function details(m: Item): string;
+/** @param {PhotoItem} m */
+export function unanswered(m: PhotoItem): import("./types.js").Question[];
+/** @typedef {import('./types.js').CopyType} CopyType */
+/** @typedef {import('./types.js').Item} Item */
+/** @typedef {import('./types.js').PhotoItem} PhotoItem */
+/** @type {Record<CopyType, string>} */
+export const copyLabels: Record<CopyType, string>;
+export type CopyType = import("./types.js").CopyType;
+export type Item = import("./types.js").Item;
+export type PhotoItem = import("./types.js").PhotoItem;

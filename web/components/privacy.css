@@ -1,0 +1,40 @@
+.privacy-note {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 17px;
+}
+.privacy-note :is(h2, h3) {
+  font-size: 20px;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+.privacy-note p + p {
+  margin-top: 12px;
+}
+.privacy-note .text-action {
+  font-size: 16px;
+}
+.privacy-note details {
+  font-size: inherit;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 72px;
+}
+.privacy-note summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+  gap: 10px;
+  margin: 0;
+  list-style: none;
+}
+.privacy-note summary::-webkit-details-marker {
+  display: none;
+}
+.privacy-note details[open] svg {
+  transform: rotate(180deg);
+}
+.privacy-note details p:last-child {
+  margin-bottom: 16px;
+}

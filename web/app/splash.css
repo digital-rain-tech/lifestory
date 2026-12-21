@@ -1,0 +1,645 @@
+.splash {
+  position: relative;
+  min-height: 100svh;
+  color: var(--ink);
+  background: white;
+  padding: 0 max(6vw, calc((100vw - 1136px) / 2));
+  font: 450 18px/1.5 var(--sans);
+}
+/* Let the browser position modal dialogs relative to the viewport. */
+.splash > :not(dialog) {
+  position: relative;
+}
+.splash :is(a, button) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+/* The link sent to family is /#film. Keep its heading, context and demo
+   together at the top, including on the first paint and on Back. */
+.splash:not(:target) .film-only,
+.splash:target .home-only {
+  display: none;
+}
+.splash :is(a, button):not(.primary, .turn) {
+  color: var(--blue);
+  text-underline-offset: 4px;
+}
+.splash :is(a, button):not(.turn, .primary, .splash-home):hover {
+  color: var(--blue-hover);
+  text-decoration: underline;
+}
+.splash :is(h1, h2, h3) {
+  font-family: var(--sans);
+  color: var(--ink);
+}
+.splash h2 {
+  font-size: clamp(23px, 2.2vw, 29px);
+  font-weight: 680;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.splash .button {
+  font-size: 17px;
+  font-weight: 620;
+  padding: 12px 19px;
+  border-radius: 7px;
+  box-shadow: none;
+  min-height: 50px;
+  white-space: nowrap;
+}
+.splash-head,
+.splash-head > div,
+.splash-foot,
+.splash-foot > div,
+.family-invitation,
+.demo figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+.splash-head {
+  min-height: 82px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 16px;
+  font-weight: 600;
+}
+.splash-head > div {
+  gap: 30px;
+}
+.splash-head a[aria-label] {
+  color: var(--quiet);
+}
+.splash-head svg.lucide {
+  width: 17px;
+  height: 17px;
+}
+.splash-main,
+.launch-invitation {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(36px, 6vw, 92px);
+}
+.splash-main {
+  padding: clamp(36px, 6vh, 76px) 0;
+}
+.pitch h1 {
+  font: 680 clamp(43px, 4.44vw, 60px)/1.01 var(--sans);
+  letter-spacing: -0.057em;
+  text-wrap: balance;
+  margin: 0 0 28px;
+}
+.album-purpose {
+  max-width: 41ch;
+  text-wrap: pretty;
+  margin-top: 15px;
+  font-size: clamp(18px, 1.45vw, 21px);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+.album-purpose strong {
+  font-weight: 680;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 26px;
+}
+.hero-actions .text-action {
+  font-size: 17px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.beta-note {
+  margin-top: 16px;
+  max-width: 44ch;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.trust {
+  padding: 8px 0 40px;
+}
+.trust ul {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.trust p {
+  margin-top: 12px;
+}
+.trust a:not(.text-action) {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.trust .text-action {
+  display: inline-flex;
+  margin-top: 14px;
+  font-size: 17px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pitch .album-demo {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+.sign {
+  font: 500 35px/1.3 var(--hand);
+  color: var(--blue);
+}
+.flip-hint,
+.splash-foot button {
+  text-decoration: underline;
+  font-size: 16px;
+  font-weight: 540;
+}
+.demo {
+  width: 100%;
+  min-width: 0;
+}
+.sample-credit {
+  margin: 0 0 9px;
+  max-width: 52ch;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.splash .turn {
+  width: 100%;
+  position: relative;
+  display: block;
+  aspect-ratio: 1232/928;
+
+  text-align: left;
+  border-radius: 5px;
+}
+.turn.turned .demo-front,
+.turn:not(.turned) .demo-back {
+  visibility: hidden;
+  transform: perspective(1100px) rotateY(90deg);
+  transition:
+    transform 0.17s ease-in,
+    visibility 0s 0.17s;
+}
+.turn:not(.turned) .demo-back {
+  transform: perspective(1100px) rotateY(-90deg);
+}
+.demo-front,
+.demo-back {
+  position: absolute;
+  display: block;
+  inset: 0;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease-out 0.17s,
+    visibility 0s 0.17s;
+  transform: perspective(1100px) rotateY(0);
+  border-radius: 5px;
+  background: var(--subtle);
+}
+.demo-front img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.splash-play {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  padding: 10px 15px;
+  border-radius: 6px;
+  background: #0c2036e8;
+  color: white;
+  font-size: 17px;
+  font-weight: 580;
+}
+.splash-play > span {
+  display: flex;
+}
+.splash-play small {
+  color: inherit;
+  font: 450 15px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.turn:hover .splash-play {
+  background: var(--media);
+}
+.demo-back {
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 8%;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.4;
+}
+.demo-back .eyebrow {
+  color: var(--blue);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 16px;
+}
+.demo-back .question-sample {
+  font-weight: 670;
+  font-size: 1.25em;
+  letter-spacing: -0.024em;
+  line-height: 1.23;
+}
+.turn-icon {
+  position: absolute;
+  bottom: 8%;
+  right: 8%;
+}
+.demo figcaption {
+  color: var(--quiet);
+  font-size: 15px;
+  line-height: 1.4;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+.flip-hint {
+  font-size: 15px;
+}
+.flip-hint svg.lucide {
+  width: 15px;
+  height: 15px;
+}
+.listen-family {
+  font-size: 20px;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+}
+.fiction-note {
+  color: var(--quiet);
+  font-size: 15px;
+  line-height: 1.45;
+  max-width: 59ch;
+}
+.family-invitation {
+  padding: 25px 30px;
+  background: var(--tint);
+  border-radius: 8px;
+}
+.family-invitation p,
+.launch-invitation p,
+.album-demo p {
+  margin-top: 8px;
+}
+.family-share {
+  display: grid;
+  justify-items: start;
+}
+.family-share span[role='status']:not(:empty) {
+  margin-top: 7px;
+  max-width: 230px;
+  font-size: 15px;
+}
+.family-share span input {
+  padding: 8px;
+  max-width: 100%;
+  background: white;
+}
+.launch-invitation {
+  padding: 48px 0;
+  align-items: start;
+}
+#waitlist {
+  scroll-margin-top: 24px;
+}
+.farewell-note {
+  margin-top: 32px;
+}
+.album-demo .text-action {
+  font-size: 17px;
+  margin-top: 8px;
+  text-decoration: underline;
+}
+.launch-invitation .family-share {
+  margin-top: 16px;
+}
+.signup {
+  margin-top: 15px;
+}
+.subscribe {
+  display: flex;
+  gap: 9px;
+}
+.subscribe input {
+  min-height: 50px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--field);
+  border-radius: 7px;
+  padding: 10px 12px;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  font-size: 17px;
+}
+.signup .fine {
+  color: var(--quiet);
+  font-size: 15px;
+  margin-top: 10px;
+}
+.trap {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.received {
+  display: flex;
+  gap: 12px;
+  color: var(--blue);
+  margin-top: 16px;
+}
+.received p {
+  color: var(--ink);
+  font-size: 16px;
+}
+.splash-foot {
+  border-top: 1px solid var(--rule);
+  padding: 10px 0 23px;
+  font-size: 15px;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  color: var(--quiet);
+}
+.splash-foot button {
+  font-size: 15px;
+}
+.splash-foot > div {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px 18px;
+}
+.splash-foot > div > * {
+  white-space: nowrap;
+}
+.splash-foot a[href^='https://digitalrain.dev'] {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.splash .dialog-top:has(+ .privacy-note) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-block: -10px 8px;
+  padding-block: 10px;
+  background: white;
+  box-shadow: 0 4px 5px white;
+}
+.splash dialog h2 {
+  font-size: 24px;
+}
+.splash dialog {
+  background: white;
+}
+.launch-film {
+  width: min(85vw, 116svh, 1050px);
+}
+.launch-film video {
+  background: var(--media);
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  max-height: 68svh;
+}
+.launch-film > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.launch-film details {
+  margin-top: 8px;
+  font-size: 18px;
+  max-width: 64ch;
+}
+.launch-film summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-size: 16px;
+  font-weight: 590;
+  min-height: 44px;
+  padding: 10px 0;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+.launch-film p {
+  margin-top: 16px;
+}
+.launch-film p[lang] {
+  line-height: 1.65;
+  margin-top: 5px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.launch-film > div {
+  flex-wrap: wrap;
+}
+.launch-film .text-action {
+  font-size: 17px;
+}
+@media (max-width: 1060px) {
+  .splash {
+    padding: 0 4.5vw;
+  }
+  .splash-main,
+  .launch-invitation {
+    gap: 4.4vw;
+  }
+  .subscribe {
+    flex-wrap: wrap;
+  }
+  .subscribe input {
+    min-width: 180px;
+  }
+  .family-invitation {
+    padding: 23px;
+  }
+}
+@media (max-width: 800px) {
+  .splash {
+    padding: 0 max(20px, (100% - 570px)/2);
+  }
+  .splash-head {
+    min-height: 68px;
+  }
+  .splash-main,
+  .launch-invitation {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 30px 0;
+  }
+  .pitch h1 {
+    font-size: clamp(37px, 9.3vw, 53px);
+    margin-bottom: 20px;
+  }
+  .album-purpose {
+    max-width: unset;
+    margin-top: 12px;
+    font-size: 18px;
+    line-height: 1.42;
+  }
+  .pitch .album-demo {
+    margin-top: 14px;
+    padding-top: 0;
+    border: 0;
+  }
+  .pitch .album-demo h2 {
+    display: none;
+  }
+  .pitch .album-demo p {
+    line-height: 1.42;
+    letter-spacing: -0.01em;
+  }
+  .family-invitation {
+    display: grid;
+    gap: 16px;
+    padding: 20px;
+  }
+  .launch-invitation {
+    gap: 24px;
+  }
+  .demo figcaption {
+    font-size: 14px;
+  }
+  .demo-back {
+    gap: 7px;
+  }
+  .splash-play {
+    bottom: 29px;
+    left: 14px;
+  }
+}
+@media (max-width: 530px) {
+  .splash-head > div {
+    gap: 12px;
+  }
+  .splash-head a[aria-label] {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+  }
+  /* The hero's own Try the demo button is on the first phone screen. */
+  .splash-head a.home-only {
+    display: none;
+  }
+  .splash-main {
+    gap: 18px;
+    padding-top: 24px;
+  }
+  .pitch h1 {
+    margin-bottom: 16px;
+  }
+  .sample-credit {
+    font-size: 15px;
+  }
+  .hero-actions {
+    margin-top: 20px;
+  }
+  .beta-note {
+    font-size: 15px;
+  }
+  .splash .button {
+    font-size: 16px;
+  }
+  .demo figcaption {
+    display: block;
+    margin-top: 10px;
+  }
+  .flip-hint {
+    display: flex;
+  }
+  .demo-back {
+    padding: 6%;
+    gap: 6px;
+    font-size: 16px;
+  }
+  .demo-back .sign {
+    font-size: 27px;
+  }
+  .subscribe input {
+    min-width: 100%;
+  }
+  .launch-film {
+    width: 100%;
+  }
+  .launch-film > div {
+    justify-content: center;
+  }
+}
+@media (max-width: 375px) {
+  .splash {
+    padding: 0 15px;
+  }
+  .splash-head {
+    gap: 5px;
+    font-size: 15px;
+  }
+  .splash-head > div {
+    white-space: nowrap;
+    gap: 4px;
+  }
+  .demo-back {
+    font-size: 15px;
+    gap: 5px;
+  }
+  .demo-back .question-sample {
+    font-size: 17px;
+  }
+  .demo-back .eyebrow {
+    font-size: 14px;
+  }
+}
+/* Keep play clear of both faces, even when only the top of the photo fits. */
+@media (max-width: 530px) and (max-height: 840px),
+  (400px <= width <= 530px) and (max-height: 930px) {
+  .splash-play {
+    top: 12px;
+    bottom: auto;
+    left: 12px;
+  }
+}
+@media (max-width: 620px) and (orientation: portrait) {
+  .launch-film video {
+    aspect-ratio: 9/16;
+    max-height: 60svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash .turn > span {
+    transition: none !important;
+  }
+}
+.family-share > small {
+  display: block;
+  max-width: 28ch;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+}

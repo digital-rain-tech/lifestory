@@ -1,0 +1,458 @@
+/* Three alternate treatments of the same family album. Fontsource 5.3.1, Latin. */
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url('fonts/dm-sans.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('fonts/nunito.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('fonts/space-grotesk.woff2') format('woff2');
+}
+
+/* The comparison strip is only present on ?compare= links. */
+.compare,
+.wave {
+  display: none;
+}
+.compare.visible {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding-inline: 8px;
+  background: #fff;
+  border-bottom: 1px solid #d7dbe0;
+}
+.compare button {
+  font:
+    600 16px/1.2 system-ui,
+    sans-serif;
+  flex: 1 1 0;
+  max-width: 115px;
+  min-width: 0;
+  padding-block: 6px;
+  color: #515562;
+  text-decoration: none;
+}
+.compare button[aria-pressed='true'] {
+  color: #15171e;
+  box-shadow: inset 0 -3px;
+}
+.compare button:hover {
+  background: #f1f2f4;
+}
+
+[data-look='denim'] body {
+  --face: 'DM Sans';
+  --paper: #f9fbff;
+  --ink: #191f34;
+  --blue: #2948ab;
+  --link: #2845a5;
+  --line: #b8cbed;
+  --highlight: #e1edff;
+  --muted: #4c5874;
+  --button: #2e50bd;
+  --voice: #fff;
+  --radius: 9px;
+  --mark: url('camera.svg');
+}
+[data-look='cherry'] body {
+  --face: 'Nunito';
+  --paper: #fffafb;
+  --ink: #35232c;
+  --blue: #a32142;
+  --link: #9e2046;
+  --line: #efbdcb;
+  --highlight: #ffe5ec;
+  --muted: #715362;
+  --button: #ae2349;
+  --voice: #fff;
+  --radius: 17px;
+  --mark: url('cherries.svg');
+}
+[data-look='mint'] body {
+  --face: 'Space Grotesk';
+  --paper: #f7fdf9;
+  --ink: #142b2b;
+  --blue: #154e44;
+  --link: #005d52;
+  --line: #acd5c3;
+  --highlight: #dbf7ea;
+  --muted: #415f5a;
+  --button: #a1f1cf;
+  --voice: #0b3b36;
+  --radius: 5px;
+  --mark: url('cassette.svg');
+}
+
+[data-look] .Family {
+  background: var(--paper);
+  font-family:
+    var(--face), 'PingFang HK', 'Noto Sans TC', system-ui, sans-serif;
+  font-weight: 470;
+  -webkit-font-smoothing: antialiased;
+
+  header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  header a,
+  header button {
+    color: var(--link);
+    min-width: 44px;
+  }
+  nav {
+    font-weight: 600;
+    font-size: 17px;
+  }
+  .logo {
+    font-weight: 900;
+    letter-spacing: -0.065em;
+    gap: 9px;
+    font-size: 32px;
+  }
+  .logo::before {
+    content: '';
+    width: 39px;
+    aspect-ratio: 1;
+    background: var(--mark) no-repeat center / contain;
+  }
+  h1,
+  #title {
+    font-weight: 730;
+    font-size: 28px;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  h1:lang(zh-Hant),
+  #title:lang(zh-Hant) {
+    letter-spacing: 0;
+  }
+  .me strong {
+    font-weight: 750;
+  }
+  .me > div > span,
+  .date,
+  footer p {
+    color: var(--muted);
+  }
+  .portrait,
+  .links {
+    border-radius: var(--radius);
+  }
+  .links {
+    background: white;
+  }
+  .links h2,
+  .move {
+    color: var(--ink);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .move {
+    font-size: 17px;
+    margin-bottom: 0;
+    padding: 0 16px;
+  }
+  .move button {
+    font-weight: 650;
+    gap: 6px;
+  }
+  a:hover,
+  button:hover {
+    color: var(--ink);
+  }
+  .move button:hover,
+  .names button:hover,
+  nav a:hover,
+  nav button:hover {
+    text-decoration-thickness: 2px;
+  }
+  .photo {
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--highlight);
+  }
+  #listen {
+    background: var(--button);
+    color: var(--voice);
+    min-height: 54px;
+    min-width: 234px;
+    padding: 8px 16px;
+    font-weight: 700;
+    font-size: 19px;
+    border: 0;
+    border-radius: var(--radius);
+    gap: 10px;
+  }
+  #listen:hover {
+    filter: brightness(0.93);
+  }
+  #listen:active {
+    transform: translateY(1px);
+  }
+  #time {
+    font-weight: 550;
+    font-size: 17px;
+    line-height: 1;
+    text-align: end;
+    min-width: 4ch;
+  }
+  .play {
+    font-family: Arial, sans-serif;
+    width: 18px;
+    line-height: 1;
+    font-size: 16px;
+  }
+  .wave {
+    display: block;
+    width: 88px;
+    min-width: 0;
+    flex: 1;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+  .wave .track {
+    stroke-opacity: 0.53;
+  }
+  .wave .played {
+    stroke-width: 3.2;
+    clip-path: inset(0 calc(100% - var(--played)) 0 0);
+  }
+  .words {
+    line-height: 1.48;
+    max-width: 60ch;
+  }
+  .words:lang(zh-Hant) {
+    line-height: 1.65;
+  }
+  .names button,
+  .all,
+  footer a {
+    font-weight: 600;
+  }
+  .date {
+    margin-top: 4px;
+  }
+  .names [aria-current='true'] .portrait {
+    outline-offset: 2px;
+  }
+  .links h2 {
+    font-size: 19px;
+  }
+  .bio > p {
+    line-height: 1.45;
+  }
+  footer {
+    margin-top: 18px;
+  }
+
+  @media (max-width: 880px) {
+    #listen {
+      width: 100%;
+    }
+    .wave {
+      max-width: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .bar {
+      min-height: 58px;
+    }
+    .logo {
+      font-size: 27px;
+      gap: 7px;
+    }
+    .logo::before {
+      width: 32px;
+    }
+    nav {
+      font-size: 16px;
+      gap: 14px;
+    }
+    main {
+      padding: 16px 0 8px;
+    }
+    .bio {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .me {
+      display: block;
+      order: -1;
+    }
+    .me > div {
+      display: none;
+    }
+    .me .portrait {
+      width: 38px;
+      border-radius: 50%;
+      margin: 0;
+    }
+    h1,
+    #title {
+      font-size: clamp(22px, 6.2vw, 26px);
+      margin: 0;
+    }
+    .move {
+      font-size: 16px;
+      padding: 0 12px;
+      gap: 4px;
+    }
+    .move > div {
+      gap: 16px;
+    }
+    .under {
+      gap: 14px;
+      padding: 15px 0 14px;
+    }
+    .words {
+      font-size: 19px;
+    }
+    .links {
+      margin-top: 24px;
+    }
+    .date {
+      margin-top: 3px;
+    }
+    #listen {
+      padding-inline: 18px;
+    }
+  }
+  @media (max-width: 364px) {
+    .bar {
+      min-height: 53px;
+    }
+    .logo {
+      font-size: 23px;
+      gap: 5px;
+    }
+    .logo::before {
+      width: 27px;
+    }
+    .move {
+      font-size: 15px;
+      padding: 0 8px;
+    }
+    .move > div {
+      gap: 11px;
+    }
+    .move button {
+      gap: 4px;
+    }
+    .under {
+      padding-top: 12px;
+      gap: 10px;
+    }
+    .bio {
+      margin-bottom: 10px;
+    }
+    main {
+      padding-top: 12px;
+    }
+    nav {
+      gap: 11px;
+    }
+    #listen {
+      padding-inline: 13px;
+    }
+  }
+}
+
+[data-look='denim'] .Family {
+  .logo {
+    transform: skewX(-8deg);
+  }
+  .logo::before {
+    transform: skewX(8deg);
+  }
+  .links h2,
+  .move strong {
+    color: var(--blue);
+  }
+}
+[data-look='cherry'] .Family {
+  .logo {
+    font-weight: 1000;
+    letter-spacing: -0.055em;
+  }
+  h1,
+  #title {
+    font-weight: 830;
+    letter-spacing: -0.025em;
+  }
+  .move {
+    background: transparent;
+    padding: 0 1px;
+  }
+  .move strong {
+    color: var(--muted);
+  }
+  .photo {
+    border-radius: var(--radius);
+  }
+  .names .portrait,
+  .me .portrait {
+    border-radius: 50%;
+  }
+  #listen {
+    border-radius: 100px;
+    padding-inline: 21px;
+  }
+  .bio {
+    margin-bottom: 6px;
+  }
+  .words {
+    font-weight: 510;
+  }
+}
+[data-look='mint'] .Family {
+  header {
+    background: var(--highlight);
+  }
+  .logo {
+    color: var(--ink);
+    letter-spacing: -0.055em;
+  }
+  .move,
+  .links h2 {
+    border-block-end: 1px solid var(--line);
+  }
+  .move strong,
+  #time {
+    font-family: ui-monospace, 'Courier New', monospace;
+    font-size: 0.9em;
+    letter-spacing: -0.03em;
+  }
+  .move strong:lang(zh-Hant) {
+    font-family: inherit;
+  }
+  #listen {
+    border: 1.5px solid var(--ink);
+    box-shadow: 0 2px var(--ink);
+  }
+  #listen:active {
+    box-shadow: none;
+  }
+  .me .portrait {
+    border-radius: var(--radius);
+  }
+  .words {
+    letter-spacing: -0.01em;
+  }
+}
+@media (max-width: 359px) {
+  .compare button {
+    font-size: 15px;
+  }
+}

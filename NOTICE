@@ -1,0 +1,36 @@
+LifeStory
+Copyright (c) 2026 LifeStory contributors
+SPDX-License-Identifier: AGPL-3.0-only
+
+The application is free software under version 3 of the GNU Affero General
+Public License. See LICENSE for the terms, including the warranty disclaimer
+and the source offer for remote users of modified versions in section 13.
+
+The Source code link downloads the reviewed files listed in SOURCE_FILES.json.
+After a change, update the list if needed and rebuild before serving the app.
+Provide all corresponding source, including any further build or installation
+scripts a modified deployment needs. Keep private runtime data outside it.
+
+Separately licensed material
+
+* web/vendor/lifestory-album contains the MIT-licensed offline viewer and
+  open album format. The upstream commit and license are in that directory.
+  web/lib/viewer-license.ts reproduces the license for album downloads.
+* web/public/preview/fonts includes the OFL 1.1 notices for DM Sans, Nunito
+  and Space Grotesk. Fontsource packages supply DM Sans, Caveat and Newsreader.
+  The notices are also available in web/public/notices.txt.
+* web/public/notices.txt lists third-party package notices. Unmodified
+  Mediabunny is used in the browser for audio decoding. Its MPL 2.0 license
+  and exact source location are in web/public/mediabunny-notice.txt.
+* Package managers install server and development dependencies separately.
+  This source archive contains no node_modules, native dependency binaries,
+  operating system, database server or container image. Before redistributing
+  binaries, check the actual packages and their source and notice requirements,
+  including the platform-specific libvips used by sharp.
+* The illustrations and media recipes are in web/scripts. The examples use
+  synthetic speech produced with eSpeak NG and media encoded with FFmpeg.
+  These programs and their data files are not part of this source archive.
+
+Private albums and their contents are outside this distribution. The software
+license does not give the operator rights to another person's name, likeness,
+recordings, messages or photos.

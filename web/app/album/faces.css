@@ -1,0 +1,209 @@
+.face-review {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  --crop: 54px;
+}
+.face-review :is(h3, p, figure) {
+  margin: 0;
+}
+.face-review .face-heading h3 {
+  font: 730 23px/1.18 var(--sans);
+  letter-spacing: -0.025em;
+}
+.face-review small,
+.face-review figcaption {
+  display: block;
+  font: 500 14px/1.35 var(--sans);
+  color: var(--quiet);
+  margin-top: 4px;
+}
+.face-review .portrait,
+.face-empty {
+  width: var(--crop);
+}
+.face-empty {
+  display: grid;
+  place-items: center;
+  background: var(--subtle);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  flex: none;
+}
+.face-heading,
+.face-status,
+.face-impact,
+.face-diff,
+.face-names button,
+.face-suggestion > div:first-child {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.face-heading {
+  --crop: 64px;
+  scroll-margin-top: 14px;
+}
+.face-heading:focus {
+  outline: none;
+}
+.face-impact,
+.face-status {
+  justify-content: space-between;
+}
+.face-impact {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+.face-diff {
+  gap: 8px;
+  color: var(--quiet);
+  --crop: clamp(38px, 12vw, 58px);
+}
+.face-diff > svg {
+  width: 18px;
+}
+.face-status,
+.face-suggestion,
+.face-attached {
+  background: var(--tint);
+  color: var(--ink);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font: 540 15px/1.4 var(--sans);
+}
+.face-status button {
+  flex: none;
+  min-height: 44px;
+}
+.face-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 5px 4px;
+}
+.face-strip button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4px;
+  width: 72px;
+  flex: none;
+  border-radius: 8px;
+}
+.face-strip small {
+  width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.face-strip button[aria-pressed='true'] {
+  background: var(--tint);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.face-strip button[aria-pressed='true'] small {
+  color: var(--blue);
+  font-weight: 700;
+}
+.face-strip button svg {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 100%;
+  background: white;
+  color: var(--blue);
+  padding: 2px;
+}
+.face-photo {
+  display: table;
+  position: relative;
+  margin: auto;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--subtle);
+}
+.face-photo img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: auto;
+  max-height: min(32svh, 300px);
+}
+.face-photo span {
+  pointer-events: none;
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  transform: translate(-50%, -50%);
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 2px var(--blue),
+    0 0 0 900px #07192c35;
+}
+.face-review figcaption {
+  text-align: center;
+  margin-top: 8px;
+}
+.face-review .button {
+  padding: 12px;
+  min-height: 46px;
+}
+.face-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 10px;
+}
+.face-names button {
+  border-bottom: 1px solid var(--rule);
+  width: 100%;
+  padding: 10px 2px;
+  text-align: left;
+  font-weight: 670;
+}
+.face-names button > svg {
+  margin-left: auto;
+  flex: none;
+  color: var(--blue);
+}
+.face-names button:disabled {
+  opacity: 1;
+  color: var(--quiet);
+}
+.face-names button:not(:disabled):hover {
+  color: var(--blue);
+  background: var(--tint);
+}
+.face-suggestion {
+  padding: 14px;
+  display: grid;
+  gap: 14px;
+}
+.face-attached ul {
+  padding-left: 18px;
+  margin: 10px 0 0;
+}
+@media (max-width: 380px) {
+  .face-review {
+    gap: 11px;
+    --crop: 48px;
+  }
+  .face-heading {
+    --crop: 54px;
+  }
+  .face-actions {
+    grid-template-columns: 1fr;
+  }
+  .face-actions .primary {
+    grid-row: 1;
+  }
+  .face-impact {
+    flex-wrap: wrap;
+  }
+}

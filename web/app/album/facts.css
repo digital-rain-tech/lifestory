@@ -1,0 +1,162 @@
+.shared-form .offer-alternative {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  font-size: 16px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.shared-form .offer-alternative input {
+  width: 21px;
+  min-width: 21px;
+  height: 21px;
+  padding: 0;
+  margin: 0;
+  appearance: auto;
+  accent-color: var(--blue);
+}
+.facts-title,
+.facts-draft {
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0 0 14px;
+}
+.facts-draft {
+  padding: 10px;
+  background: var(--tint);
+  border-radius: 8px;
+}
+.facts {
+  font: 450 16px/1.42 var(--sans);
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.facts p {
+  margin: 0 0 4px;
+}
+.facts h3,
+.dialog-body .facts h3 {
+  font: 700 21px/1.3 var(--sans);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.facts ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.facts li {
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.facts time,
+.facts-options small {
+  display: block;
+  font: 480 14px/1.45 var(--sans);
+  color: var(--quiet);
+}
+.facts-diff {
+  margin: 3px 0;
+}
+.facts-diff span {
+  color: var(--quiet);
+}
+.facts .text-action {
+  min-height: 44px;
+  text-align: left;
+}
+.facts-actions {
+  display: flex;
+  gap: 0 14px;
+  flex-wrap: wrap;
+}
+.facts-compare + .facts-compare,
+.facts > button + h3 {
+  margin-top: 16px;
+}
+.facts-earlier summary {
+  color: var(--blue);
+  padding: 10px 0;
+  min-height: 44px;
+  font-weight: 590;
+  cursor: pointer;
+}
+.facts-earlier .text-action {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.facts-options {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0 14px;
+}
+.facts-options label {
+  border: 1px solid var(--rule);
+  padding: 10px 12px;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.35;
+  font-size: 16px;
+  min-height: 48px;
+}
+.facts-options label:has(input) {
+  cursor: pointer;
+}
+.facts-options label:has(:checked) {
+  border-color: var(--blue);
+  background: var(--tint);
+}
+.facts-options input[type='radio'] {
+  width: 20px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--blue);
+  appearance: auto;
+}
+.facts input,
+.shared-form input {
+  font-size: 16px;
+}
+.facts-compare > .button {
+  width: 100%;
+}
+.facts-compare > .button:disabled {
+  opacity: 0.55;
+}
+.facts-compare p {
+  color: var(--quiet);
+}
+.facts .stack {
+  padding-top: 9px;
+}
+.facts [role='alert'] {
+  margin-bottom: 9px;
+}
+.facts-entry {
+  display: flex;
+  gap: 0 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.facts-entry .text-action {
+  font: 620 15px/1.3 var(--sans);
+  min-height: 44px;
+}
+.facts-entry button[data-compare] {
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--blue);
+}

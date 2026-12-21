@@ -1,0 +1,1191 @@
+.ls-album {
+  position: relative;
+  width: min(calc(100% - clamp(54px, 10vw, 180px)), 1510px);
+  color: var(--ink);
+  margin: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.ls-album [hidden] {
+  display: none;
+}
+.ls-head,
+.ls-join,
+.ls-head nav,
+.ls-head nav button,
+.ls-overline,
+.ls-overline button,
+.ls-actions,
+.ls-album .ls-print figcaption,
+.ls-tag-toggle,
+.ls-key,
+.ls-key button,
+.ls-together,
+.ls-together button,
+.ls-bottom-label,
+.ls-bottom button,
+.ls-foot,
+.ls-foot button,
+.ls-playback,
+.ls-extras,
+.ls-extras button,
+.ls-resume button,
+.ls-tree-top,
+.ls-person-caption,
+.ls-person-caption button,
+.ls-open-story > span:first-child,
+.ls-search,
+.ls-list button,
+.ls-places,
+.ls-places button,
+.ls-strip,
+.ls-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ls-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  border-bottom: 1px solid var(--rule);
+  min-height: clamp(72px, 9vh, 100px);
+}
+.ls-head > a:first-child {
+  justify-self: start;
+  display: flex;
+}
+.ls-join {
+  justify-self: end;
+  color: var(--blue);
+  font-weight: 620;
+  font-size: 15px;
+  min-height: 46px;
+  justify-content: center;
+}
+.ls-join svg.lucide {
+  width: 18px;
+}
+.ls-head nav {
+  height: 100%;
+  gap: clamp(22px, 3.2vw, 48px);
+}
+.ls-head nav button {
+  font-size: 16px;
+  font-weight: 540;
+  color: var(--quiet);
+  height: 100%;
+  position: relative;
+  white-space: nowrap;
+}
+.ls-head nav button svg.lucide,
+.ls-tree-top svg.lucide {
+  width: 18px;
+}
+.ls-head nav button[aria-current],
+.ls-head nav button:hover {
+  color: var(--blue);
+  font-weight: 650;
+}
+.ls-head nav button[aria-current]:after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--blue);
+}
+.ls-album main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.ls-spread,
+.ls-kin {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(370px, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 112px);
+  padding: clamp(32px, 5.8svh, 90px) 1.35%;
+  flex: 1;
+}
+.ls-photo-page {
+  min-width: 0;
+  justify-self: center;
+  width: min(100%, 80svh);
+  animation: fade-in 0.42s ease-out;
+}
+.ls-print {
+  padding: 1.75% 1.75% 0;
+  position: relative;
+  background: white;
+  transform: rotate(-1.35deg);
+  border: 1px solid var(--rule);
+  box-shadow:
+    0 1px 1px #18223720,
+    0 5px 12px -4px #18223726,
+    0 26px 45px -20px #18223738;
+  border-radius: 2px;
+}
+.ls-cover .ls-print:before,
+.ls-cover .ls-print:after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  background: white;
+  z-index: -1;
+  transform: rotate(3.6deg);
+  box-shadow:
+    0 2px 7px #18223724,
+    0 0 0 1px #18223719;
+}
+.ls-cover .ls-print:after {
+  transform: none;
+}
+.ls-picture {
+  position: relative;
+}
+.ls-picture img,
+.ls-expand {
+  width: 100%;
+  display: block;
+}
+.ls-expand > span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  right: 12px;
+  bottom: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #0c2036b8;
+  color: white;
+  backdrop-filter: blur(8px);
+  border: 1px solid #fff9;
+}
+.ls-expand:hover > span {
+  background: var(--media);
+}
+.ls-expand > span svg.lucide {
+  width: 18px;
+}
+.ls-album .ls-print figcaption {
+  padding: 1.05% 2%;
+  justify-content: space-between;
+  font: 500 clamp(22px, 2.1vw, 36px)/1.18 var(--hand);
+}
+.ls-tag-toggle {
+  font: 550 14px/1.1 var(--sans);
+  color: var(--blue);
+  min-height: 42px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.ls-tag-toggle[aria-pressed='true'] {
+  color: var(--blue-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ls-album .ls-enlarged {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+  padding: 0;
+  width: min(100%, 75svh);
+  margin: auto;
+}
+.ls-pin {
+  padding: 7px 10px;
+  font-weight: 600;
+  font-size: 14px;
+  position: absolute;
+  color: white;
+  background: var(--blue);
+  transform: translate(-50%, 20px);
+  border: 2px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 8px #18223755;
+}
+.ls-pin:before {
+  content: '';
+  position: absolute;
+  height: 15px;
+  width: 1px;
+  background: #fff;
+  left: 50%;
+  bottom: 100%;
+}
+.ls-pin:hover {
+  background: var(--blue-hover);
+  color: white;
+  z-index: 2;
+}
+.ls-key {
+  flex-wrap: wrap;
+  gap: 0 15px;
+  padding: 3px 12px 11px;
+}
+.ls-key button {
+  min-height: 36px;
+  font-size: 15px;
+  color: var(--blue);
+}
+.ls-key svg.lucide {
+  width: 14px;
+}
+.ls-overline,
+.ls-bottom-label > span {
+  text-transform: uppercase;
+  font: 660 12px/1.3 var(--sans);
+  color: var(--blue);
+  letter-spacing: 0.14em;
+}
+.ls-overline {
+  gap: 15px;
+}
+.ls-stamp {
+  font:
+    500 20px/1.05 'Songti TC',
+    serif;
+  letter-spacing: 0.01em;
+  color: white;
+  background: var(--blue);
+  border: 3px double white;
+  box-shadow: 0 0 0 1px var(--blue);
+  padding: 6px 5px;
+  border-radius: 3px;
+  transform: rotate(-5deg);
+}
+.ls-intro h1 {
+  margin: clamp(26px, 4vh, 52px) 0 18px -0.04em;
+  font: 680 clamp(52px, 5.05vw, 80px)/1.04 var(--sans);
+  letter-spacing: -0.06em;
+}
+.ls-intro h1 em {
+  color: var(--blue);
+  font-weight: inherit;
+  font-style: normal;
+}
+.ls-intro p:not(.ls-small),
+.ls-words > p {
+  font: 450 clamp(20px, 1.6vw, 26px)/1.43 var(--sans);
+  letter-spacing: -0.019em;
+  text-wrap: pretty;
+}
+.ls-intro p:not(.ls-small) {
+  max-width: 19.5em;
+  text-wrap: balance;
+}
+.ls-signature {
+  font: 500 clamp(28px, 2.2vw, 38px)/1.15 var(--hand);
+  color: var(--blue);
+  margin: 14px 0 clamp(20px, 3.6vh, 44px);
+}
+.ls-signature span {
+  font:
+    400 55%/1 'Songti TC',
+    serif;
+  margin-left: 0.37em;
+  vertical-align: middle;
+}
+.ls-actions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ls-album .button {
+  min-height: 52px;
+  font-size: 16px;
+  padding: 14px 23px;
+}
+.ls-album .button svg.lucide {
+  width: 18px;
+}
+.ls-small {
+  font-size: 14px;
+  margin-top: 14px;
+  color: var(--quiet);
+}
+.ls-intro .ls-small {
+  letter-spacing: 0.005em;
+}
+.ls-album :is(.ls-words, .ls-biography) h1 {
+  font-size: clamp(42px, 4.4vw, 70px);
+  font-weight: 680;
+  line-height: 1;
+  margin: 22px 0 14px;
+  letter-spacing: -0.05em;
+}
+.ls-reading-text,
+.ls-biography,
+.ls-intro {
+  min-width: 0;
+}
+.ls-reading-text .ls-overline,
+.ls-biography .ls-overline,
+.ls-person-caption,
+.ls-bottom-label,
+.ls-tree-top,
+.ls-foot {
+  justify-content: space-between;
+}
+.ls-overline button {
+  text-transform: inherit;
+  letter-spacing: 0.12em;
+  font: inherit;
+  min-height: 38px;
+}
+.ls-overline > span:last-child:not(:first-child) {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  letter-spacing: 0.06em;
+}
+.ls-words {
+  animation: fade-in 0.35s ease-out;
+}
+.ls-words details {
+  color: var(--quiet);
+  font-size: 14px;
+  margin-top: 11px;
+}
+.ls-words summary {
+  cursor: pointer;
+  min-height: 28px;
+}
+.ls-words details p {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 6px 0 14px;
+}
+.ls-extras {
+  gap: 6px 20px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.ls-extras button,
+.ls-resume button,
+.ls-bottom-label button,
+.ls-person-caption button {
+  color: var(--blue);
+  min-height: 42px;
+  font-size: 15px;
+  font-weight: 620;
+}
+.ls-words .ls-extras button {
+  color: var(--blue);
+}
+.ls-extras button:hover,
+.ls-resume button:hover,
+.ls-bottom-label button:hover,
+.ls-person-caption button:hover,
+.ls-open-story:hover > span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ls-playback {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0 16px;
+}
+.ls-progress {
+  flex: 0 0 100%;
+  height: 3px;
+  background: var(--rule);
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+.ls-progress i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  transition: width 0.2s linear;
+}
+.ls-playback .icon {
+  border: 1px solid var(--rule);
+  width: 46px;
+  height: 46px;
+}
+.ls-playback .icon:last-child {
+  margin-left: auto;
+  border: none;
+}
+.ls-playback .primary {
+  min-width: 168px;
+}
+.ls-together {
+  flex-wrap: wrap;
+  gap: 9px 22px;
+  margin-top: 12px;
+}
+.ls-together button {
+  text-align: left;
+  font-weight: 600;
+  font-size: 15px;
+  min-height: 51px;
+}
+.ls-together small {
+  display: block;
+  font-size: 13px;
+  font-weight: 460;
+}
+.ls-together .portrait {
+  width: 42px;
+}
+.ls-resume {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+.ls-resume button {
+  color: var(--blue);
+}
+.ls-resume button svg.lucide {
+  width: 15px;
+}
+.ls-bottom {
+  border-top: 1px solid var(--rule);
+  padding: 11px 0 20px;
+}
+.ls-bottom-label {
+  margin-bottom: 3px;
+}
+.ls-bottom-label > span {
+  color: var(--quiet);
+}
+.ls-strip {
+  min-width: 0;
+  gap: 12px;
+}
+.ls-track {
+  position: relative;
+  padding: 6px 5px 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+  flex: 1;
+  gap: clamp(9px, 1vw, 18px);
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+}
+.ls-track::-webkit-scrollbar {
+  display: none;
+}
+.ls-track button {
+  flex-direction: column;
+  scroll-snap-align: center;
+  gap: 7px;
+  min-width: clamp(73px, 6vw, 102px);
+  flex: 1;
+  font: 600 14px/1.2 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+}
+.ls-track img:not(.portrait img) {
+  aspect-ratio: 1.49;
+  width: 100%;
+  object-fit: cover;
+  border: 3px solid white;
+  box-shadow: 0 2px 4px #18223720;
+  filter: saturate(0.76);
+  opacity: 0.85;
+}
+.ls-track button[aria-current],
+.ls-track button:hover {
+  color: var(--blue);
+}
+.ls-track button[aria-current] :is(img:not(.portrait img), .portrait),
+.ls-track button:hover :is(img:not(.portrait img), .portrait) {
+  box-shadow:
+    0 0 0 2px var(--blue),
+    0 2px 5px #18223730;
+  filter: none;
+  opacity: 1;
+}
+.ls-strip > .icon {
+  border: 1px solid var(--rule);
+  width: 44px;
+  height: 44px;
+}
+.ls-strip > .icon:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.ls-foot {
+  border-top: 1px solid var(--rule);
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 0 20px;
+  color: var(--quiet);
+}
+.ls-foot button {
+  min-height: 34px;
+  font-size: 13px;
+}
+.ls-foot button svg.lucide {
+  width: 16px;
+}
+
+.ls-tree-top {
+  padding: 14px 0 3px;
+}
+.ls-tree-top .text-action {
+  font-size: 16px;
+}
+.ls-kin {
+  padding: 0 1% 26px;
+  grid-template-columns: minmax(0, 1.27fr) minmax(350px, 1fr);
+  gap: clamp(36px, 5vw, 78px);
+}
+.ls-kin .wheel-column {
+  max-width: min(760px, 74svh);
+  align-self: center;
+}
+.ls-kin .wheel {
+  margin-top: -4px;
+}
+.ls-biography {
+  max-width: 550px;
+}
+.ls-album .ls-biography h1 {
+  margin: 14px 0 7px;
+  font-size: clamp(41px, 3.8vw, 62px);
+}
+.ls-biography h1 span {
+  font:
+    440 0.5em/1 'Songti TC',
+    serif;
+  letter-spacing: 0.1em;
+  color: var(--quiet);
+  vertical-align: middle;
+  margin-left: 6px;
+}
+.ls-biography > p {
+  font-size: clamp(16px, 1.23vw, 21px);
+  line-height: 1.48;
+  letter-spacing: -0.009em;
+  text-wrap: pretty;
+}
+.ls-person-print {
+  margin-top: 12px;
+}
+.ls-person-caption {
+  font-weight: 560;
+  font-size: 16px;
+  border-top: 1px solid var(--rule);
+  min-height: 52px;
+}
+.ls-pair-print {
+  width: min(100%, 44svh);
+  margin: auto;
+}
+.ls-pair-print .ls-print {
+  padding: 1.8%;
+  transform: rotate(1deg);
+  box-shadow:
+    0 1px 1px #18223720,
+    0 5px 12px -4px #18223726;
+}
+.ls-related {
+  margin-top: 18px;
+}
+.ls-open-story {
+  display: block;
+  text-align: left;
+  min-height: 46px;
+}
+.ls-open-story > span:first-child {
+  font: 640 clamp(22px, 1.85vw, 30px)/1.2 var(--sans);
+  letter-spacing: -0.03em;
+}
+.ls-open-story svg.lucide {
+  width: 19px;
+  color: var(--blue);
+}
+.ls-open-story > span + span {
+  font-size: 14px;
+  color: var(--quiet);
+}
+.ls-related .ls-extras {
+  margin-top: 3px;
+}
+.ls-related .ls-together {
+  margin-top: 5px;
+}
+.ls-portraits .ls-track {
+  justify-content: safe center;
+  padding: 6px;
+}
+.ls-portraits button {
+  max-width: 102px;
+  gap: 4px;
+}
+.ls-portraits .portrait {
+  width: clamp(56px, 5vw, 76px);
+  margin-bottom: 4px;
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 3px #8eabd4;
+}
+.ls-portraits small {
+  font-weight: 420;
+}
+.ls-life .ls-bottom-label {
+  margin-bottom: 9px;
+}
+.ls-list {
+  max-height: 53svh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ls-list button {
+  gap: 14px;
+  text-align: left;
+  width: 100%;
+  padding: 13px 2px;
+  font-weight: 590;
+  font-size: 17px;
+}
+.ls-list button + button {
+  border-top: 1px solid var(--rule);
+}
+.ls-list button[aria-current] {
+  color: var(--blue);
+}
+.ls-list button > span:not(.portrait) {
+  flex: 1;
+}
+.ls-list button span[lang] {
+  font:
+    400 16px/1 'Songti TC',
+    serif;
+  color: var(--quiet);
+}
+.ls-list small {
+  display: block;
+  font-weight: 450;
+}
+.ls-list .portrait {
+  width: 54px;
+  font-size: 25px;
+}
+.ls-list img:not(.portrait img) {
+  width: 76px;
+  aspect-ratio: 1.33;
+  object-fit: cover;
+}
+.ls-search {
+  position: relative;
+  margin-bottom: 15px;
+}
+.ls-search svg.lucide {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--quiet);
+}
+.ls-search input {
+  width: 100%;
+  padding-left: 44px;
+}
+.ls-places {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.ls-places button {
+  min-height: 48px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-size: 15px;
+  padding: 10px;
+  flex-wrap: wrap;
+}
+.ls-places button[aria-pressed='true'] {
+  background: var(--blue);
+  color: white;
+}
+.ls-places span {
+  font-size: 13px;
+}
+.ls-places svg.lucide {
+  width: 16px;
+}
+.ls-pair {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+.ls-count {
+  color: var(--quiet);
+  margin-top: 20px;
+  font-size: 14px;
+}
+.ls-film {
+  display: block;
+  margin: auto;
+  max-height: 62svh;
+  max-width: 100%;
+  aspect-ratio: 9/16;
+  background: var(--media);
+}
+.ls-album .ls-end .portrait {
+  width: 102px;
+  margin: auto;
+}
+.ls-recording p {
+  font: 450 21px/1.42 var(--sans);
+}
+.ls-recording p[lang] {
+  font: 400 18px/1.75 var(--sans);
+}
+@media (min-width: 1100px) and (max-height: 820px) {
+  .ls-head {
+    min-height: 66px;
+  }
+  .ls-spread {
+    padding-block: 34px;
+  }
+  .ls-intro h1 {
+    font-size: clamp(58px, 9.7svh, 82px);
+    margin: 23px 0 12px;
+  }
+  .ls-intro p:not(.ls-small),
+  .ls-words > p {
+    font-size: 23px;
+  }
+  .ls-photo-page {
+    width: min(100%, 70svh);
+  }
+  .ls-intro .ls-signature {
+    margin: 8px 0 21px;
+    font-size: 27px;
+  }
+  .ls-bottom {
+    padding-top: 5px;
+  }
+  .ls-album .ls-words h1 {
+    margin-top: 12px;
+  }
+  .ls-track button {
+    min-width: 63px;
+  }
+  .ls-kin .wheel-column {
+    max-width: 600px;
+  }
+  .ls-pair-print {
+    width: min(100%, 40svh);
+  }
+}
+@media (max-width: 1100px) {
+  .ls-album {
+    width: calc(100% - 7vw);
+  }
+  .ls-head nav {
+    gap: 24px;
+  }
+  .ls-head nav button {
+    font-size: 15px;
+  }
+  .ls-spread,
+  .ls-kin {
+    grid-template-columns: minmax(0, 1.19fr) minmax(336px, 1fr);
+    gap: 5vw;
+    padding-inline: 0.4%;
+  }
+  .ls-actions .button {
+    padding: 12px 15px;
+    font-size: 15px;
+  }
+  .ls-playback {
+    gap: 8px;
+  }
+  .ls-playback .button {
+    min-width: 151px;
+    font-size: 15px;
+    padding: 12px 16px;
+  }
+}
+@media (max-width: 860px) {
+  .ls-album {
+    width: min(100% - 54px, 710px);
+  }
+  .ls-head {
+    min-height: 0;
+    grid-template-columns: 1fr auto;
+    padding-top: 17px;
+    gap: 6px;
+  }
+  .ls-head nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: center;
+    gap: 7vw;
+    height: 50px;
+  }
+  .ls-spread,
+  .ls-kin {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    padding: 34px 2%;
+  }
+  .ls-photo-page {
+    width: min(100%, 520px);
+  }
+  .ls-intro,
+  .ls-reading-text,
+  .ls-biography {
+    width: min(100%, 550px);
+    margin: auto;
+  }
+  .ls-intro h1 {
+    font-size: clamp(44px, 8.7vw, 61px);
+    margin: 19px 0 14px;
+    line-height: 1;
+  }
+  .ls-intro h1 br {
+    display: none;
+  }
+  .ls-intro h1 em:before {
+    content: ' ';
+  }
+  .ls-intro p:not(.ls-small),
+  .ls-words > p {
+    font-size: 24px;
+    max-width: none;
+  }
+  .ls-signature {
+    margin: 8px 0 20px;
+  }
+  .ls-intro .ls-small {
+    margin-top: 11px;
+  }
+  .ls-actions .button {
+    padding: 13px 22px;
+    font-size: 16px;
+  }
+  .ls-kin {
+    padding-top: 0;
+  }
+  .ls-kin .wheel-column {
+    width: min(100%, 565px);
+  }
+  .ls-pair-print {
+    width: min(100%, 490px);
+  }
+  .ls-biography > p {
+    font-size: 18px;
+  }
+  .ls-foot {
+    justify-content: center;
+  }
+  .ls-album .ls-words h1 {
+    margin: 9px 0 12px;
+  }
+  .ls-playback {
+    gap: 12px;
+  }
+}
+@media (max-width: 580px) {
+  .ls-album {
+    width: calc(100% - 36px);
+  }
+  .ls-head {
+    padding-top: 10px;
+    gap: 2px;
+  }
+  .ls-join {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .ls-head nav {
+    gap: 0;
+    justify-content: space-between;
+    padding-inline: 4px;
+    height: 47px;
+  }
+  .ls-head nav button {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .ls-head nav button svg.lucide {
+    width: 16px;
+  }
+  .ls-spread {
+    gap: 24px;
+    padding: 25px 1.7% 24px;
+  }
+  .ls-photo-page {
+    width: min(100%, 46svh);
+  }
+  .ls-reading .ls-photo-page {
+    width: min(100%, 43svh);
+  }
+  .ls-album .ls-print figcaption {
+    font-size: 22px;
+    padding: 0 1.4%;
+  }
+  .ls-tag-toggle {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .ls-picture .ls-expand > span {
+    width: 36px;
+    height: 36px;
+    right: 8px;
+    bottom: 8px;
+  }
+  .ls-picture .ls-expand svg.lucide {
+    width: 16px;
+  }
+  .ls-pin {
+    padding: 6px 8px;
+    font-size: 12px;
+    transform: translate(-50%, 11px);
+  }
+  .ls-overline {
+    font-size: 11px;
+    gap: 9px;
+    letter-spacing: 0.11em;
+  }
+  .ls-stamp {
+    font-size: 15px;
+    padding: 4px;
+  }
+  .ls-intro h1 {
+    font-size: clamp(32px, 9.4vw, 52px);
+    margin: 13px 0 10px;
+  }
+  .ls-intro p:not(.ls-small),
+  .ls-words > p {
+    font-size: clamp(19px, 5.1vw, 23px);
+    line-height: 1.36;
+  }
+  .ls-signature {
+    font-size: 25px;
+    margin: 8px 0 15px;
+  }
+  .ls-actions {
+    gap: 8px;
+  }
+  .ls-actions .button {
+    padding: 12px 10px;
+    flex-grow: 1;
+    min-height: 48px;
+    gap: 6px;
+    font-size: 15px;
+  }
+  .ls-small {
+    font-size: 13px;
+  }
+  .ls-bottom {
+    padding: 5px 0 14px;
+  }
+  .ls-bottom-label > span {
+    font-size: 11px;
+  }
+  .ls-bottom-label button {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .ls-strip {
+    gap: 0;
+  }
+  .ls-strip > .icon {
+    display: none;
+  }
+  .ls-track {
+    gap: 9px;
+    scroll-padding-left: 5px;
+  }
+  .ls-track button {
+    min-width: 77px;
+  }
+  .ls-foot {
+    padding: 10px 0 20px;
+  }
+  .ls-foot button:last-child {
+    display: none;
+  }
+  .ls-tree-top {
+    padding-top: 8px;
+  }
+  .ls-tree-top .text-action {
+    font-size: 14px;
+  }
+  .ls-kin {
+    padding: 0 0 22px;
+    gap: 26px;
+  }
+  .ls-kin .wheel-column {
+    max-width: none;
+  }
+  .ls-person-print {
+    margin-top: 16px;
+  }
+  .ls-portraits .ls-track button {
+    min-width: 68px;
+  }
+  .ls-related {
+    margin: 15px 0 0;
+  }
+  .ls-words h1,
+  .ls-album .ls-biography h1 {
+    font-size: 40px;
+  }
+  .ls-words .ls-extras {
+    margin-top: 6px;
+  }
+  .ls-playback {
+    gap: 7px;
+    margin: 14px 0;
+  }
+  .ls-playback .button {
+    min-width: 146px;
+    font-size: 15px;
+    padding: 10px 14px;
+    min-height: 46px;
+  }
+  .ls-playback .icon {
+    width: 42px;
+    height: 42px;
+  }
+  .ls-together {
+    gap: 9px 16px;
+  }
+  .ls-together button {
+    font-size: 14px;
+  }
+  .ls-together .portrait {
+    width: 39px;
+  }
+  .ls-resume {
+    padding-top: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ls-list button {
+    font-size: 16px;
+  }
+  .ls-places button {
+    gap: 5px;
+    font-size: 14px;
+  }
+  .ls-places span {
+    display: none;
+  }
+  .ls-recording p {
+    font-size: 21px;
+  }
+}
+@media (max-width: 380px) {
+  .ls-album {
+    width: calc(100% - 28px);
+  }
+  .ls-head nav button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .ls-join {
+    font-size: 13px;
+  }
+  .ls-actions .button {
+    padding: 10px 8px;
+    font-size: 14px;
+    gap: 4px;
+  }
+  .ls-actions .button svg.lucide {
+    width: 14px;
+  }
+  .ls-album .ls-print figcaption {
+    font-size: 19px;
+  }
+  .ls-tag-toggle {
+    font-size: 12px;
+  }
+  .ls-playback {
+    gap: 4px;
+  }
+  .ls-playback .button {
+    min-width: 134px;
+    font-size: 14px;
+    padding: 9px;
+  }
+  .ls-playback .icon {
+    width: 39px;
+    height: 39px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ls-words,
+  .ls-photo-page {
+    animation: none;
+  }
+  .ls-progress i {
+    transition: none;
+  }
+}
+
+.ls-cue {
+  color: var(--blue);
+  border-left: 2px solid var(--blue);
+  padding: 4px 0 0 20px;
+  margin: 21px 0 20px;
+}
+.ls-cue > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 600;
+}
+.ls-cue p {
+  font: 480 clamp(22px, 2vw, 32px)/1.33 var(--sans);
+  margin-top: 12px;
+}
+.ls-reason {
+  margin-bottom: 10px;
+}
+.ls-reason p {
+  font-size: 16px;
+  color: var(--ink);
+}
+.ls-cross {
+  font-size: 15px;
+  text-align: left;
+}
+@media (min-width: 1180px) {
+  .ls-intro h1 {
+    font-size: clamp(64px, 5.34vw, 86px);
+  }
+  .ls-photo-page {
+    width: min(100%, 74svh);
+  }
+  .ls-spread {
+    padding-block: clamp(32px, 4.6vh, 68px);
+  }
+  .ls-track {
+    gap: 0.72vw;
+  }
+  .ls-track button {
+    min-width: clamp(60px, 4.68vw, 84px);
+  }
+}
+@media (max-width: 580px) {
+  .ls-playback {
+    position: sticky;
+    z-index: 3;
+    bottom: 0;
+    background: #fffffff2;
+    border-radius: 8px;
+    padding-block: 6px;
+    backdrop-filter: blur(6px);
+  }
+  .ls-album:has(.ls-reading) .ls-head {
+    position: relative;
+  }
+}
