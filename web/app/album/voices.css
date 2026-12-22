@@ -365,3 +365,48 @@ button.voice-relative:hover {
     width: 28px;
   }
 }
+
+.saved-visits,
+.saved-visit,
+.saved-visit ul,
+.visit-leaving {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.saved-visits h3,
+.saved-visit p,
+.saved-visit ul,
+.visit-leaving p,
+.record-panel p {
+  margin: 0;
+}
+.saved-visits h3 {
+  font-size: 20px;
+}
+.saved-visit,
+.visit-leaving {
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+.visit-leaving {
+  margin-bottom: 16px;
+}
+.saved-visit ul {
+  padding: 0;
+  list-style: none;
+}
+.saved-visit li {
+  display: grid;
+  gap: 8px;
+}
+.visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.saved-visit .text-action {
+  min-height: 44px;
+}

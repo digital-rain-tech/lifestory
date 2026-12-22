@@ -12,7 +12,7 @@ This is a target journey using fictional people. The release table describes wha
 
 | Area | Available in the [release](https://github.com/digital-rain-tech/lifestory/releases/tag/v0.1.0) | Still to build or verify |
 | --- | --- | --- |
-| Recording | Stories without photos, local excerpt selection up to six minutes, playback and [speaker and subject credits](web/lib/voice-credits.ts) | Recoverable hour-long visits on real phones, suggested chapters, transcription and translation |
+| Recording | Stories without photos, local excerpt selection up to six minutes, playback and [speaker and subject credits](web/lib/voice-credits.ts) | [Recovery after an interruption](web/tests/visit-recovery.spec.ts) is on `main`, after 0.1.0. Hour-long visits on real phones are [not yet verified](web/guides/phone-visit-test.md). Suggested chapters, transcription and translation |
 | Album | Private family and workplace albums, invitations, guest questions, uploads and [shared fact corrections](web/tests/family-facts.spec.ts) | Resumable batches, provider archives and an evidence history covering more than photo fields |
 | People | Relationship links, portrait tree, year and companion browsing, manual face tags, [corrections, rejection, portrait choice and undo](web/tests/family-faces.spec.ts) | Alias and kinship support, automatic detection, local comparisons and overlapping candidates in real albums |
 | Listening | Tours, voice search, recordings and offline playback | Exact return across detours, an optional speaker tree, themed collections and questions answered from evidence |

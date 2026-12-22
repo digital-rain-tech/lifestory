@@ -45,6 +45,7 @@ Press Ctrl+C in the first terminal to stop the app and database. On subsequent v
 ## Try the examples
 
 - In **The Lau family**, open the watch shop photo, tap a face and follow that person to another year. Look for Mei in the tree to hear her describe Mr Lau’s watch. You can find the same recording under Mr Lau as the subject. It has no photo. Relationships and face tags are editable.
+- Choose **Record a story** in a family album to record up to two hours. Audio is saved in that browser every two seconds and stays private until you share a part. If the page closes, open **Record a story** again on the same device to listen, continue in a new part, save a copy or delete it. These recordings are not in the server backup, and the browser may clear them. Locking the screen or taking a call can stop recording. Recovery on real phones is [not yet verified](web/guides/phone-visit-test.md).
 - Switch to **Thank you, Robin** to see a workplace farewell. Add a message or a recording. The [phone guide](web/guides/Workplace-farewell.pdf) covers invitations, roles and downloads.
 - Use **Download album** as the owner or an organizer. Extract the ZIP and open `index.html` on a computer with the network off. The ZIP includes the original media, text, an open [album format](web/vendor/lifestory-album/SPEC.md) and file checksums. Keep it private. Anyone with the ZIP can read it.
 - For the separate 15-scene story, visit [the public example](http://127.0.0.1:3187/preview/blue.html). Ah Ling calls the watchmaker “Dad”. The editable family album uses his name, Mr Lau.
@@ -53,7 +54,7 @@ Press Ctrl+C in the first terminal to stop the app and database. On subsequent v
 
 ## Invite someone
 
-The default address works only on this computer. To share from a second device, set up HTTPS as described below first. Send a separate invitation privately to each person. The first person who accepts within seven days joins the album. The album itself has no expiry. Each member should save their return code and keep it private. The owner can revoke access.
+The default address works only on this computer. To share from a second device, set up HTTPS as described below first. Send a separate invitation privately to each person. The first person who accepts within seven days joins the album. The album itself has no expiry. Each member should save their return code and keep it private. The owner can revoke access. Everyone who signs in with an owner code counts as the same person and can open the owner’s unshared recordings in that browser, so don’t share owner codes. Invite helpers as organizers, and sign out of the owner account on shared devices.
 
 A viewer can read and listen. A contributor can add memories. In a farewell, contributors can edit and remove their own contributions. An organizer can manage the whole album, invite people and download a copy. Family members with contributor access can correct shared facts and compare competing edits. Another person’s recording is kept separate. A question link lets a guest view the prompt and one photo with its shared details and answer once without joining.
 

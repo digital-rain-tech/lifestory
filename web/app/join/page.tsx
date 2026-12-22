@@ -8,6 +8,7 @@ import {
   Alert,
   useTask,
   failure,
+  announceSignIn,
 } from '@/components/common'
 import { roleInfo, type MemberRole, type Space } from '@/lib/model'
 import { AboutButton } from '@/components/about'
@@ -113,6 +114,7 @@ export default function Join() {
                   onClick={() =>
                     void run(async () => {
                       await post({ signOut: true })
+                      announceSignIn(true)
                     })
                   }
                 >
@@ -125,6 +127,7 @@ export default function Join() {
                   onClick={() =>
                     void run(async () => {
                       const result = await post({ invite: token.current })
+                      announceSignIn()
                       token.current = ''
                       history.replaceState(history.state, '', '/join')
                       show(result.returnCode!)

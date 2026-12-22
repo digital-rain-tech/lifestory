@@ -54,6 +54,13 @@ export default function Privacy({
           organizers can download the original files. Removing someone’s access
           won’t erase copies they’ve saved.
         </p>
+        <p>
+          When you use <strong>Record a story</strong> in a family album, the
+          full recording is kept in your browser on that device. Only the part
+          you choose to share is sent to the album. The rest stays there after
+          you sign out, until you delete it or the browser clears it. On a
+          shared device, someone with technical skills could copy it.
+        </p>
       </section>
       <section>
         <H>Where is my album kept?</H>

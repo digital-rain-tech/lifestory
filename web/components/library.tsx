@@ -24,6 +24,8 @@ import {
   send,
   failure,
   scoped,
+  announceSignIn,
+  onSignInChange,
 } from './common'
 import Panels, { type Panel } from './forms'
 import { Collection, PhotoView, PersonView } from './album'
@@ -114,10 +116,21 @@ export default function Library({ signedIn }: { signedIn: boolean }) {
     const initial = window.setTimeout(refresh, 0)
     const recheck = window.setInterval(update, 60000)
     document.addEventListener('visibilitychange', update)
+    const unsubscribe = onSignInChange((signedOut) => {
+      // Hide everything now. The check that follows may be slow or fail.
+      if (signedOut) {
+        active.current = ''
+        setAlbum(null)
+        setTour(null)
+        show(null)
+      }
+      void refresh()
+    })
     return () => {
       window.clearTimeout(initial)
       window.clearInterval(recheck)
       document.removeEventListener('visibilitychange', update)
+      unsubscribe()
     }
   }, [open, refresh])
   useEffect(() => {
@@ -144,6 +157,7 @@ export default function Library({ signedIn }: { signedIn: boolean }) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ signOut: true }),
     })
+    announceSignIn(true)
     last.current++
     setAlbum(null)
     setTour(null)

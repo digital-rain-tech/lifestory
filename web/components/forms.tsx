@@ -57,7 +57,8 @@ import {
 } from './common'
 import StoryForm from './story-form'
 import FaceReview from './face-review'
-import { CreditEditor, RecordStory } from './voice-editor'
+import { CreditEditor, RecordPanel } from './voice-editor'
+import { LeavingVisits } from './visit-recorder'
 import {
   ConfirmDelete,
   DeleteButton,
@@ -911,6 +912,7 @@ export default function Panels({
   const { show, album } = props
   const close = () => show(null)
   const { run, error, busy } = useTask()
+  const [drafts, setDrafts] = useState(0)
   switch (panel.type) {
     case 'download':
       return (
@@ -944,11 +946,7 @@ export default function Panels({
         </Modal>
       )
     case 'voice':
-      return (
-        <Modal close={close} title="Record a story">
-          <RecordStory {...props} />
-        </Modal>
-      )
+      return <RecordPanel {...props} />
     case 'credits':
       return (
         <Modal close={close} title="Speakers and photo">
@@ -1191,6 +1189,7 @@ export default function Panels({
               <LockKeyhole /> Private album
             </div>
             <AlbumAccess {...props} />
+            <LeavingVisits album={album} onCount={setDrafts} />
             <Alert error={error} />
             <button
               className="button"
@@ -1198,7 +1197,7 @@ export default function Panels({
               onClick={() => void run(signOut)}
             >
               <LogOut />
-              Sign out
+              {drafts ? 'Sign out and keep recordings' : 'Sign out'}
             </button>
           </div>
         </Modal>
