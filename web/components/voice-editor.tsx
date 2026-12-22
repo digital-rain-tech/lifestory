@@ -1,17 +1,84 @@
 'use client'
-import { useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
 import type { Album, Story, VoiceCue } from '@/lib/model'
 import { activeCue, clockAt, credited, cueLabel } from '@/lib/voice-credits'
-import { Alert, Busy, Recording, useTask } from './common'
+import { keeperOf } from '@/lib/visit-drafts'
+import { Alert, Busy, Modal, Recording, useTask } from './common'
 import type { Props } from './forms'
 import StoryForm from './story-form'
 
-export function RecordStory({ album, show, save, notify }: Props) {
+// Move into the question, then back to where the person was.
+function focusKeep(button: HTMLButtonElement | null) {
+  const before = document.activeElement
+  button?.focus()
+  return () => {
+    // The recorder accepts focus again once this update is on screen.
+    queueMicrotask(() => {
+      if (before instanceof HTMLElement && before.isConnected) before.focus()
+    })
+  }
+}
+// Closing the panel by accident must not end an hour-long visit.
+export function RecordPanel(props: Props) {
+  const [live, setLive] = useState(false)
+  const [leaving, leave] = useState(false)
+  const onLive = useCallback((next: boolean) => {
+    setLive(next)
+    if (!next) leave(false)
+  }, [])
+  const close = () => props.show(null)
+  return (
+    <Modal
+      close={() => (live ? leave(!leaving) : close())}
+      title="Record a story"
+    >
+      {live && leaving && (
+        <div
+          className="visit-leaving"
+          role="alertdialog"
+          aria-label="Still recording"
+          aria-describedby="visit-leaving"
+        >
+          <p id="visit-leaving">
+            Still recording. What’s saved so far stays on this device.
+          </p>
+          <button
+            className="button"
+            ref={focusKeep}
+            onClick={() => leave(false)}
+          >
+            Keep recording
+          </button>
+          <button className="button red" onClick={close}>
+            Stop and close
+          </button>
+        </div>
+      )}
+      <div inert={live && leaving}>
+        <RecordStory {...props} onLive={onLive} />
+      </div>
+    </Modal>
+  )
+}
+
+function RecordStory({
+  album,
+  show,
+  save,
+  notify,
+  onLive,
+}: Props & { onLive: (live: boolean) => void }) {
   const [subject, setSubject] = useState('')
+  const { album: id, actor } = keeperOf(album)
+  const visit = useMemo(
+    () => ({ keeper: { album: id, actor }, onLive }),
+    [id, actor, onLive],
+  )
   return (
     <StoryForm
       voiceOnly
+      visit={visit}
       mode="voice"
       submit="Share with album"
       afterName={
@@ -34,8 +101,7 @@ export function RecordStory({ album, show, save, notify }: Props) {
       }}
     >
       <p>
-        Everyone in <b>{album.title}</b> can hear what you share. For a long
-        visit, use your phone’s recorder, then choose a part here.
+        Everyone in <b>{album.title}</b> can hear what you share.
       </p>
     </StoryForm>
   )

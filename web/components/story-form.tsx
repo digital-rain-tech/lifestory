@@ -2,6 +2,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Mic, Paperclip, Square, Trash2, Check, PenLine } from 'lucide-react'
 import { PassagePicker } from './passage-picker'
+import { gap, VisitRecorder } from './visit-recorder'
+import { storeReady, type Keeper } from '@/lib/visit-drafts'
+import { recordingType } from '@/lib/visit-recorder'
 import { audioLimit, type Story } from '@/lib/model'
 import type { Answer } from '@/lib/actions'
 import { Alert, Busy, Recording, useTask } from './common'
@@ -48,7 +51,10 @@ export default function StoryForm({
   voiceOnly = false,
   afterName,
   submit = 'Save story',
+  visit,
 }: {
+  // Keep recordings on this device so an interrupted visit can be recovered.
+  visit?: { keeper: Keeper; onLive: (live: boolean) => void }
   submit?: string
   mode?: Mode
   children?: ReactNode
@@ -61,6 +67,7 @@ export default function StoryForm({
   const [mode, setMode] = useState(initial)
   const [file, setFile] = useState<File | null>(null)
   const [source, setSource] = useState<File | null>(null)
+  const [missing, setMissing] = useState(0)
   const [seconds, setSeconds] = useState(0)
   const [state, setState] = useState<
     'idle' | 'asking' | 'recording' | 'stopping'
@@ -68,7 +75,12 @@ export default function StoryForm({
   const live = useRef<Recorder | null>(null)
   const active = useRef(true)
   const { busy, error, run, setError } = useTask()
+  const [recovery, setRecovery] = useState<'checking' | 'ready' | 'none'>(
+    visit ? 'checking' : 'none',
+  )
   const disabled = busy || state !== 'idle'
+  // During a visit, ask for names only after there is something to share.
+  const capturing = recovery !== 'none' && !source
   const chooser = useRef<HTMLInputElement>(null)
   useEffect(() => {
     active.current = true
@@ -84,6 +96,19 @@ export default function StoryForm({
       }
     }
   }, [])
+  const visiting = Boolean(visit)
+  useEffect(() => {
+    if (!visiting) return
+    let current = true
+    const possible =
+      window.isSecureContext && typeof MediaRecorder !== 'undefined'
+    void (possible ? storeReady() : Promise.resolve(false)).then((ok) => {
+      if (current) setRecovery(ok ? 'ready' : 'none')
+    })
+    return () => {
+      current = false
+    }
+  }, [visiting])
   function choose(next: File | null) {
     setError('')
     if (next && (!next.size || next.size > audioLimit)) {
@@ -120,12 +145,7 @@ export default function StoryForm({
         stopTracks(stream)
         return
       }
-      const preferred = [
-        'audio/webm;codecs=opus',
-        'audio/mp4',
-        'audio/ogg;codecs=opus',
-        'audio/webm',
-      ].find((t) => MediaRecorder.isTypeSupported(t))
+      const preferred = recordingType()
       const device = new MediaRecorder(stream, {
         ...(preferred ? { mimeType: preferred } : {}),
         audioBitsPerSecond: 64000,
@@ -185,6 +205,35 @@ export default function StoryForm({
       }
     }
   }
+
+  const attach = (
+    <>
+      <input
+        hidden
+        type="file"
+        ref={chooser}
+        accept="audio/*,.m4a,.webm,.mp3,.ogg,.wav"
+        onChange={(e) => {
+          const picked = e.target.files?.[0]
+          if (voiceOnly && picked?.size) {
+            choose(null)
+            setSource(picked)
+            setMissing(0)
+          } else choose(picked ?? null)
+          e.target.value = ''
+        }}
+      />
+      <button
+        type="button"
+        className="text-action"
+        disabled={disabled}
+        onClick={() => chooser.current?.click()}
+      >
+        <Paperclip />
+        {voiceOnly ? 'Choose a recording' : 'Attach audio instead'}
+      </button>
+    </>
+  )
 
   return (
     <form
@@ -247,6 +296,7 @@ export default function StoryForm({
           </button>
         </div>
       )}
+      {source && missing > 0 && <p role="status">{gap(missing)}</p>}
       {source ? (
         <PassagePicker
           source={source}
@@ -260,6 +310,20 @@ export default function StoryForm({
         />
       ) : file ? (
         <Clip file={file} remove={() => choose(null)} />
+      ) : visit && recovery === 'checking' ? (
+        <Busy />
+      ) : visit && recovery === 'ready' ? (
+        <VisitRecorder
+          keeper={visit.keeper}
+          onLive={visit.onLive}
+          listen={(next, missingMs) => {
+            choose(null)
+            setSource(next)
+            setMissing(missingMs)
+          }}
+        >
+          {attach}
+        </VisitRecorder>
       ) : (
         !editing &&
         mode === 'voice' && (
@@ -291,30 +355,12 @@ export default function StoryForm({
                     <Busy />
                   )}
                 </button>
-                <small>Up to 10 minutes. Listen before you save.</small>
-                <input
-                  hidden
-                  type="file"
-                  ref={chooser}
-                  accept="audio/*,.m4a,.webm,.mp3,.ogg,.wav"
-                  onChange={(e) => {
-                    const picked = e.target.files?.[0]
-                    if (voiceOnly && picked?.size) {
-                      choose(null)
-                      setSource(picked)
-                    } else choose(picked ?? null)
-                    e.target.value = ''
-                  }}
-                />
-                <button
-                  type="button"
-                  className="text-action"
-                  disabled={disabled}
-                  onClick={() => chooser.current?.click()}
-                >
-                  <Paperclip />
-                  {voiceOnly ? 'Choose a recording' : 'Attach audio instead'}
-                </button>
+                <small>
+                  Up to 10 minutes. Listen before you save.
+                  {visit &&
+                    ' This browser can’t recover an interrupted recording. For a longer visit, use your phone’s recorder and choose the file here.'}
+                </small>
+                {attach}
               </>
             )}
           </div>
@@ -323,48 +369,54 @@ export default function StoryForm({
       {editing?.audio_mime && (
         <Recording id={editing.id} narrator={editing.narrator} />
       )}
-      <label>
-        {mode === 'voice' || file || editing?.audio_mime
-          ? 'Add a note (optional)'
-          : 'Your story'}
-        <textarea
-          name="body"
-          maxLength={12000}
-          rows={mode === 'voice' ? 2 : 5}
-          defaultValue={editing?.body}
-          placeholder="I remember…"
-          disabled={busy}
-        />
-      </label>
-      <label>
-        {voiceOnly ? 'Who is speaking?' : 'Your name'}
-        <input
-          name="narrator"
-          maxLength={100}
-          defaultValue={editing?.narrator}
-          autoComplete={voiceOnly ? 'off' : 'name'}
-          placeholder={
-            voiceOnly ? 'A name or nickname' : 'The name people know you by'
-          }
-          required
-          disabled={busy}
-        />
-      </label>
-      {afterName}
+      {!capturing && (
+        <>
+          <label>
+            {mode === 'voice' || file || editing?.audio_mime
+              ? 'Add a note (optional)'
+              : 'Your story'}
+            <textarea
+              name="body"
+              maxLength={12000}
+              rows={mode === 'voice' ? 2 : 5}
+              defaultValue={editing?.body}
+              placeholder="I remember…"
+              disabled={busy}
+            />
+          </label>
+          <label>
+            {voiceOnly ? 'Who is speaking?' : 'Your name'}
+            <input
+              name="narrator"
+              maxLength={100}
+              defaultValue={editing?.narrator}
+              autoComplete={voiceOnly ? 'off' : 'name'}
+              placeholder={
+                voiceOnly ? 'A name or nickname' : 'The name people know you by'
+              }
+              required
+              disabled={busy}
+            />
+          </label>
+          {afterName}
+        </>
+      )}
       <Alert error={error} />
-      <button
-        className="button primary"
-        disabled={disabled || (!!source && !file)}
-      >
-        {busy ? <Busy /> : <Check />}
-        {busy
-          ? 'Saving…'
-          : guest
-            ? 'Send answer'
-            : editing
-              ? 'Save changes'
-              : submit}
-      </button>
+      {!capturing && (
+        <button
+          className="button primary"
+          disabled={disabled || (!!source && !file)}
+        >
+          {busy ? <Busy /> : <Check />}
+          {busy
+            ? 'Saving…'
+            : guest
+              ? 'Send answer'
+              : editing
+                ? 'Save changes'
+                : submit}
+        </button>
+      )}
     </form>
   )
 }

@@ -16,8 +16,8 @@ Issues marked **next** cover these exercises and their immediate dependencies. *
 
 Start with an ordinary visit. A storyteller should be able to keep talking while the keeper handles the phone. Run a farewell alongside this test to catch regressions.
 
-- [#1 Test a one-hour visit on real iPhones and Android phones](https://github.com/digital-rain-tech/lifestory/issues/1) · next · research
-- [#2 Recover a private recording after interruptions](https://github.com/digital-rain-tech/lifestory/issues/2) · next
+- [#1 Test a one-hour visit on real iPhones and Android phones](https://github.com/digital-rain-tech/lifestory/issues/1) · next · research · [test sheet](web/guides/phone-visit-test.md)
+- [#2 Recover a private recording after interruptions](https://github.com/digital-rain-tech/lifestory/issues/2) · next · recovery is on `main`, tested in Chromium only
 - [#3 Resume media uploads without duplicate stories or lost replies](https://github.com/digital-rain-tech/lifestory/issues/3) · next
 - [#4 Share several stories from one visit and find each by voice](https://github.com/digital-rain-tech/lifestory/issues/4) · next
 - [#5 Preview a batch of scans and phone photos before import](https://github.com/digital-rain-tech/lifestory/issues/5)

@@ -171,6 +171,21 @@ export const formatDate = (s: string) =>
     day: 'numeric',
     year: 'numeric',
   }).format(new Date(s))
+// Other tabs share this sign-in. Tell them at once when it changes, so private
+// recordings do not stay open under an account that has signed out.
+const signIns = 'lifestory-sign-in'
+export function announceSignIn(signedOut = false) {
+  if (typeof BroadcastChannel === 'undefined') return
+  const channel = new BroadcastChannel(signIns)
+  channel.postMessage(signedOut)
+  channel.close()
+}
+export function onSignInChange(run: (signedOut: boolean) => void) {
+  if (typeof BroadcastChannel === 'undefined') return () => {}
+  const channel = new BroadcastChannel(signIns)
+  channel.onmessage = (e) => run(e.data === true)
+  return () => channel.close()
+}
 export type Save = (data: Action, file?: File | null) => Promise<Result>
 export const failure = (e: unknown) =>
   e instanceof Error ? e.message : 'Please try again.'
@@ -408,6 +423,7 @@ export function Unlock({
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({ code }),
                 })
+                announceSignIn()
                 await open()
               })
             }}
